@@ -1,0 +1,69 @@
+body{
+    background-color: #dfe6dc;
+}
+header{
+    background-color: #2f4a3a;
+    color: white;
+}
+
+h1{
+    margin: 0;
+    padding: 16px 0;
+    text-align: center;
+}
+/* Changing the Gallery grid: 4 columns x 2 rows */
+main{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+/* To make very card the same size */
+.imge1{
+    display: flex;
+    border: 3px solid black;
+    background-color: beige;
+}
+.imge1 a{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-decoration: none;
+    color: black;
+}
+.imge1 img{
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;      /* same height for every image */
+    object-fit: cover;        /* crop instead of stretching */
+}
+.imge1 .descrip{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3em;          /* room for two-line captions */
+    padding: 10px;
+    text-align: center;
+    background-color: beige;
+}
+.imge1:hover{
+    border-color: green;
+    box-shadow: 0 0 0 3px green;   /* thicker look without moving the layout */
+}
+
+/* Phone: 2 columns x 4 rows */
+@media (max-width: 600px){
+    main{
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        padding: 0 10px;
+    }
+    .imge1 .descrip{
+        font-size: 14px;
+        padding: 8px;
+    }
+}
